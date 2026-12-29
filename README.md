@@ -24,7 +24,8 @@ npm run dev
 ## Colocar no iPhone
 
 1. No iPhone, abrir **https://amatocaldas.github.io/minha-vida/** no **Safari**.
-2. Tocar em Compartilhar → **Adicionar à Tela de Início**.
+2. Tocar no **Menu da Página** (à esquerda do endereço) → **Compartilhar** → rolar até **Adicionar à Tela de Início**.
+   Com as abas no layout Inferior ou Superior, o Compartilhar aparece direto. Se a opção faltar, está em **Editar Ações**, no fim da lista.
 3. Usar sempre pelo ícone. O que for escrito na aba do Safari **não** vai junto para o app instalado.
 4. Ajustes › **Restaurar backup** com `privado/dados-iniciais.json`, que traz os três livros da especificação.
    A pasta `privado/` fica fora do git.
@@ -48,6 +49,7 @@ Financeiro › **Trazer gastos do banco**. Não há conexão com banco nenhum: o
 | Origem | Como chega | Pega |
 |---|---|---|
 | Avisos do banco | O Atalhos (iOS 27 ou mais novo) acrescenta cada notificação ao `gastos.txt` | compras, Pix e pagamentos que o banco notificar com valor |
+| Apple Pay | Do iOS 17 ao 26, o Atalhos acrescenta cada compra por aproximação ao mesmo arquivo | só pagamentos feitos com o iPhone |
 | Extrato ou fatura | Arquivo OFX ou CSV exportado no app do banco | tudo que passou pela conta ou pelo cartão |
 | Texto colado | Copiar e colar um aviso ou SMS | um lançamento por linha |
 

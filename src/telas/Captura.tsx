@@ -256,21 +256,34 @@ export function TelaGuiaAtalhos() {
   const copiar = () => tentar(() => navigator.clipboard.writeText(`${MARCA} `), 'Marca copiada.')
   return (
     <>
-      <Cabeca titulo="Ligar a captura" texto="Uma vez só, no app Atalhos. Precisa do iOS 27 ou mais novo: antes dele o iPhone não deixa ler avisos de outros apps." />
-      <ol className="passos">
-        <li>No app do banco, deixe ligados os avisos de <b>todas</b> as compras e de Pix, com o valor aparecendo.</li>
-        <li>Abra o <b>Atalhos</b>, toque em <b>Automação</b>, crie uma nova e escolha <b>Notificação</b>.</li>
-        <li>Escolha o app do banco. Dá para incluir mais de um. Não ponha a Carteira junto se o banco já avisa das compras.</li>
-        <li>Escolha <b>executar imediatamente</b>, sem pedir confirmação.</li>
-        <li>
-          Adicione a ação <b>Texto</b> e monte assim, tocando nas variáveis para incluir cada uma:
-          <p className="receita">{MARCA} <b>Data atual</b> | <b>App</b> | <b>Título</b> | <b>Corpo</b></p>
-          <button className="arquivo" onClick={copiar}>Copiar a marca {MARCA}</button>
-        </li>
-        <li>Adicione a ação <b>Adicionar ao arquivo de texto</b>, com o nome <b>gastos.txt</b> e a opção de criar nova linha ligada.</li>
-        <li>Na próxima compra, deixe o <b>iPhone bloqueado</b> quando o aviso chegar. Depois volte aqui e escolha o arquivo: a compra precisa aparecer na lista.</li>
-      </ol>
-      <p className="aviso">Os nomes podem mudar um pouco conforme a versão do iOS. O arquivo guarda o texto dos avisos sem senha; você pode apagá-lo de vez em quando, depois de trazer os gastos.</p>
+      <Cabeca titulo="Ligar a captura" texto="Uma vez só, no app Atalhos. Antes, veja a versão em Ajustes › Geral › Sobre: ler os avisos do banco só existe do iOS 27 em diante." />
+      <Secao titulo="iOS 27 ou mais novo">
+        <ol className="passos">
+          <li>No app do banco, deixe ligados os avisos de <b>todas</b> as compras e de Pix, com o valor aparecendo.</li>
+          <li>Abra o <b>Atalhos</b> e toque em <b>+</b>. Se aparecer a tela de descrever o atalho, toque em <b>Editar</b>.</li>
+          <li>Acima da lista de ações, toque em <b>Automação</b> e escolha <b>Notificação</b>. Depois escolha o app do banco.</li>
+          <li>Na seta ao lado da notificação, desligue <b>confirmar antes de executar</b>. Em <b>ⓘ › Privacidade</b>, permita executar com o iPhone bloqueado.</li>
+          <li>
+            Adicione a ação <b>Texto</b> e monte assim, tocando nas variáveis para incluir cada uma:
+            <p className="receita">{MARCA} <b>Data atual</b> | <b>App</b> | <b>Título</b> | <b>Corpo</b></p>
+            <button className="arquivo" onClick={copiar}>Copiar a marca {MARCA}</button>
+          </li>
+          <li>Adicione a ação <b>Adicionar ao arquivo de texto</b>, com o nome <b>gastos.txt</b> e a opção de criar nova linha ligada.</li>
+          <li>Na próxima compra, deixe o <b>iPhone bloqueado</b> quando o aviso chegar. Depois volte aqui e escolha o arquivo: a compra precisa aparecer na lista.</li>
+        </ol>
+      </Secao>
+      <Secao titulo="iOS 17 a 26">
+        <p className="aviso">Pega só o que você pagar por aproximação com o iPhone. Pix, boleto e o resto entram pelo extrato do banco.</p>
+        <ol className="passos">
+          <li>No <b>Atalhos</b>, abra a aba <b>Automação</b>, toque em <b>+</b> e escolha <b>Transação</b>. Marque seus cartões e <b>executar imediatamente</b>.</li>
+          <li>
+            Adicione a ação <b>Texto</b>. Escreva a palavra Carteira e a frase como estão, e inclua as variáveis:
+            <p className="receita">{MARCA} <b>Data atual</b> | Carteira | <b>Comerciante</b> | Compra aprovada de <b>Valor</b></p>
+          </li>
+          <li>Adicione a ação <b>Adicionar ao arquivo de texto</b>, como no passo 6 acima.</li>
+        </ol>
+      </Secao>
+      <p className="aviso">Use um caminho só, para a mesma compra não chegar duas vezes. Os nomes dos botões podem mudar um pouco conforme a versão. O arquivo guarda os textos sem senha; você pode apagá-lo de vez em quando, depois de trazer os gastos.</p>
       <div className="linha-botoes"><a className="botao" href="#/trazer">Trazer gastos</a></div>
     </>
   )

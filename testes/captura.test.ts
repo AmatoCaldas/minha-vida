@@ -14,7 +14,7 @@ import { montar, reg } from './ajuda'
 
 const HOJE = '2026-12-29'
 const linha = (texto: string, app = 'Nubank', titulo = '', quando = '2026-12-29T14:03:00-03:00') => `@@ ${quando} | ${app} | ${titulo} | ${texto}\n`
-const ler = (texto: string, app?: string, titulo?: string) => lerNotificacoes(linha(texto, app, titulo), HOJE)[0]
+const ler = (texto: string, app?: string, titulo?: string, quando?: string) => lerNotificacoes(linha(texto, app, titulo, quando), HOJE)[0]
 
 describe('texto das notificações', () => {
   test.each([
@@ -56,6 +56,9 @@ describe('texto das notificações', () => {
   })
   test('ignora limite e saldo ao procurar o valor', () => {
     expect(ler('Compra aprovada. Limite disponível: R$ 3.000,00. Valor R$ 45,00 em Mercado Bom').valor).toBe(4500)
+  })
+  test('linha montada pela automação de Transação do Apple Pay', () => {
+    expect(ler('Compra aprovada de R$ 18,50', 'Carteira', 'PADARIA CENTRAL', '29/12/2026 08:10')).toMatchObject({ tipo: 'compras', descricao: 'Padaria Central', valor: 1850, data: '2026-12-29' })
   })
   test('na Carteira, o título é a loja', () => {
     expect(ler('R$ 18,00', 'Carteira', 'STARBUCKS')).toMatchObject({ tipo: 'compras', descricao: 'Starbucks', valor: 1800 })

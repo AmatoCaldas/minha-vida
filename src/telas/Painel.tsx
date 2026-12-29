@@ -69,7 +69,7 @@ export function TelaPainel() {
         <h1>{saudacao()}{nome ? <>, <em>{nome}</em></> : ''}</h1>
       </header>
       {!instalado && matchMedia('(pointer: coarse)').matches && (
-        <p className="painel-fundo">Antes de começar a usar, instale: toque em Compartilhar e em “Adicionar à Tela de Início”. O que for escrito aqui no navegador não vai junto para o app instalado.</p>
+        <p className="painel-fundo">Antes de começar a usar, instale pelo Safari: toque no Menu da Página (ao lado do endereço), em Compartilhar, e role a lista até “Adicionar à Tela de Início”. O que for escrito aqui no navegador não vai junto para o app instalado.</p>
       )}
       <LembreteBackup banco={banco} />
       {cartoesDoPainel(config).filter((c) => c.visivel).map((c) => blocos[c.id]())}

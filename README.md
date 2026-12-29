@@ -23,9 +23,8 @@ npm run dev
 
 ## Colocar no iPhone
 
-1. Publicar o conteúdo de `dist/` em qualquer hospedagem estática com HTTPS (GitHub Pages, Cloudflare Pages…).
-   O Safari exige HTTPS para o app funcionar sem internet. A hospedagem entrega só o código, nunca os dados.
-2. No iPhone, abrir o endereço no **Safari** → Compartilhar → **Adicionar à Tela de Início**.
+1. No iPhone, abrir **https://amatocaldas.github.io/minha-vida/** no **Safari**.
+2. Tocar em Compartilhar → **Adicionar à Tela de Início**.
 3. Usar sempre pelo ícone. O que for escrito na aba do Safari **não** vai junto para o app instalado.
 4. Ajustes › **Restaurar backup** com `privado/dados-iniciais.json`, que traz os três livros da especificação.
    A pasta `privado/` fica fora do git.
@@ -35,6 +34,12 @@ Cuidados com os dados:
 - Apagar o ícone apaga os dados. Fazer backup antes (Ajustes › Fazer backup, salvar no iCloud Drive).
 - Mudar o endereço de hospedagem cria um armazenamento novo e vazio: backup no antigo, restaurar no novo.
 - O arquivo de backup **não tem senha**. Guardar em lugar particular.
+
+## Publicar uma versão nova
+
+Cada envio para a `main` roda os testes, gera o app e publica no GitHub Pages (`.github/workflows/publicar.yml`).
+Se um teste falhar, a versão anterior continua no ar. No iPhone, o app avisa e só troca quando você tocar em **Atualizar**.
+O repositório é público: ele tem só o código. Dados, backups e a pasta `privado/` nunca entram nele.
 
 ## Trazer gastos do banco
 

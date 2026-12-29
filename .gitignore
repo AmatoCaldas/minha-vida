@@ -1,0 +1,8 @@
+node_modules/
+dist/
+coverage/
+privado/
+*.local
+prints/
+*.stackdump
+.claude/settings.local.json
